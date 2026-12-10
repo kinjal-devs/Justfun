@@ -72,16 +72,6 @@ class MainActivity : Activity() {
         progressCard.addView(bar, LinearLayout.LayoutParams(-1, dp(9)))
         root.addView(progressCard, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
 
-        val addSet = Button(this).apply {
-            text = "+  Add a new set"; isAllCaps = false; textSize = 14f
-            setTextColor(white); background = rounded(lavender, 16)
-            setOnClickListener { askForName("New set name", "Set " + (sets.size + 1)) { name ->
-                sets.add(StudySet(name, mutableListOf()))
-                saveSets(); renderSets()
-            } }
-        }
-        root.addView(addSet, LinearLayout.LayoutParams(-1, dp(48)).apply { bottomMargin = dp(10) })
-
         val scroll = ScrollView(this).apply { clipToPadding = false }
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         scroll.addView(list)
@@ -178,6 +168,15 @@ class MainActivity : Activity() {
             }, LinearLayout.LayoutParams(-1, dp(42)).apply { topMargin = dp(8) })
             list.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(11) })
         }
+        val addSet = Button(this).apply {
+            text = "+  Add a new set"; isAllCaps = false; textSize = 14f
+            setTextColor(white); background = rounded(lavender, 16)
+            setOnClickListener { askForName("New set name", "Set " + (sets.size + 1)) { name ->
+                sets.add(StudySet(name, mutableListOf()))
+                saveSets(); renderSets()
+            } }
+        }
+        list.addView(addSet, LinearLayout.LayoutParams(-1, dp(48)).apply { bottomMargin = dp(12) })
         updateProgress()
     }
 
